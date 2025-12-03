@@ -1,0 +1,24 @@
+### 1. LIST ALL NOTES (GET)
+GET http://127.0.0.1:8000/api/notes/1/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYzNjI1MTU1LCJpYXQiOjE3NjM2MjQ4NTUsImp0aSI6IjgzYzEyMmY3NDI4ZjQxMDE4MGNjNTU0NzlmMjkyMzMxIiwidXNlcl9pZCI6IjEifQ.il2EG60_zbs_T4A992DpErI5FB07QQxLj_-DvX_6txI
+###
+
+### 2. CREATE A NEW NOTE (POST)
+POST http://127.0.0.1:8000/api/notes/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYzNjI1MTU1LCJpYXQiOjE3NjM2MjQ4NTUsImp0aSI6IjgzYzEyMmY3NDI4ZjQxMDE4MGNjNTU0NzlmMjkyMzMxIiwidXNlcl9pZCI6IjEifQ.il2EG60_zbs_T4A992DpErI5FB07QQxLj_-DvX_6txI
+Content-Type: application/json
+
+{
+  "title": "JWT test note",
+  "content": "This was created using REST client"
+}
+
+###
+
+### 3. REFRESH ACCESS TOKEN
+POST http://127.0.0.1:8000/api/token/refresh/
+Content-Type: application/json
+
+{
+  "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc2MzcxMTI1NSwiaWF0IjoxNzYzNjI0ODU1LCJqdGkiOiIyMzI5Y2M1YjUzMzE0M2Y5ODZlNDBhZDA1ZmYzZDQyMSIsInVzZXJfaWQiOiIxIn0.B-OQ8eZGTUrQ1Ee3SCpzwuQqlP3z3WOpaoEG7xZjJK4"
+}

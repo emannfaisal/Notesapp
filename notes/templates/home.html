@@ -1,0 +1,219 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Loader Screen -->
+<div id="loader">
+  <div class="loader-content">
+    <img src="{% static 'Untitled design.svg' %}" alt="Notes Logo" class="logo">
+    <p class="loading-text">Loading...</p>
+  </div>
+</div>
+
+<!-- Actual Homepage Content -->
+<div style="border:1px solid #F8E23E; " id="homepage" class="container mt-5">
+   <div style="display:flex; justify-content:space-between; margin-top:50px;">
+  <h1 class="mb-4 text-center">Your Notes</h1>
+  <a href="{% url 'profile_settings' %}" class="text-dark" title="Settings">
+        <i style="color:#F8E23E;" class="bi bi-gear-fill fs-4"></i>
+  </a>
+</div>
+
+
+  <!-- Scrollable Notes Section -->
+  <div  class="notes-container">
+    <div  class="row justify-content-center">
+      <form method="GET" action="{% url 'home' %}" class="d-flex mb-4" role="search">
+  <input  
+    class="form-control me-2" 
+    type="search" 
+    name="q" 
+    placeholder="Search notes..." 
+    value="{{ request.GET.q }}" 
+    style="width:80%;     border: 2px solid #F8E23E; border-radius: 10px; height:25px;"
+  >
+  <button 
+    class="btn" 
+    type="submit" 
+    style=" margin-left:15px; background-color: #F8E23E; color: white; border-radius: 10px;"
+  >
+    Search
+  </button>
+</form>
+    
+      {% for note in notes %}
+        <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+          
+          <a href="{% url 'note_detail' note.pk %}" class="note-link">
+            <div class="note-card">
+              <h5>{{ note.title }}</h5>
+              <p>{{ note.content|truncatechars:100 }}</p>
+              <small>Created on {{ note.created_at|date:"M d, Y" }}</small>
+            </div>
+          </a>
+        </div>
+      {% empty %}
+        <p class="text-center">No results</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Buttons Row -->
+  <div style="display:flex; justify-content:space-between;">
+    <form action="{% url 'logout' %}" method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn">Logout</button>
+    </form>
+
+    <a href="{% url 'add_note' %}">
+      <button type="button" class="btn">Add Note</button>
+    </a>
+  </div>
+</div>
+
+<!-- ================= CSS ================= -->
+<style>
+  /* Loader */
+  #loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fdeda7ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 9999;
+    transition: opacity 1s ease;
+  }
+
+  .loading-text {
+    background: #ffd700;
+    color: black;
+    border: 2px solid black;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .loader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #loader.fade-out {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .logo {
+    width: 230px;
+    margin-bottom: 20px;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* ================= Notes ================= */
+  .notes-container {
+    max-height: 70vh; /* limits height */
+    overflow-y: auto; /* enables vertical scrolling */
+    padding-right: 10px;
+  }
+
+  /* Custom scrollbar */
+  .notes-container::-webkit-scrollbar {
+    width: 8px;
+  }
+  .notes-container::-webkit-scrollbar-track {
+    background: #fff2b3;
+    border-radius: 10px;
+  }
+  .notes-container::-webkit-scrollbar-thumb {
+    background: #ffe23eff;
+    border-radius: 10px;
+  }
+  .notes-container::-webkit-scrollbar-thumb:hover {
+    background: #ffd700;
+  }
+
+  .note-link {
+    text-decoration: none !important;
+    color: black !important;
+  }
+
+  .note-card {
+    height: 140px;
+    width: 100%;
+    border-radius: 10px;
+    background-color: #fff7c5;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .note-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  .note-card h5 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: black;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .note-card p {
+    font-size: 0.85rem;
+    color: black;
+    line-height: 1.2;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .note-card small {
+    font-size: 0.75rem;
+    color: #333;
+  }
+
+  @media (max-width: 800px) {
+    .note-card {
+      height: 120px;
+      margin: 8px 0;
+    }
+    .notes-container {
+      max-height: 65vh;
+    }
+  }
+</style>
+<script>
+  setTimeout(function() {
+    let loader = document.getElementById("loader");
+    loader.classList.add("fade-out");
+    setTimeout(function() {
+      loader.style.display = "none";
+      document.getElementById("homepage").style.display = "block";
+    }, 1000);
+  }, 2000);
+</script>
+
+{% endblock %}

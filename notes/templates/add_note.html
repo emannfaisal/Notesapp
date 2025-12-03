@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+  <div style="margin-top:15px;">
+<form method="post">
+  {% csrf_token %}
+
+  <input style="width:80%; padding:10px; margin-right:20px; margin-bottom:10px; border-radius:5px;  font-weight:bold; font-size:16px;"  type="text" name="title" value="" placeholder="Title" />
+  <textarea name="content" rows="10" 
+              style="width:90%; padding:10px; margin-bottom:10px; border-radius:5px; " placeholder="Write your note..."></textarea>
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+              <button type="submit">Save</button>
+
+      <button>
+        <a href="{% url 'home' %}" 
+         style="text-decoration:none; color:white;   ">
+        Cancel
+      </a>
+    </button>
+  </div>
+</form>
+{% endblock %}
+
+
+
+

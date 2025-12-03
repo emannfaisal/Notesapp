@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div style="margin-top:15px;">
+  <h2>{{ note.title }}</h2>
+  <p ><em>Last updated: {{ note.updated_at|date:"F d, Y H:i" }}</em></p>
+
+  <!-- Edit form -->
+  <form method="post" action="{% url 'note_detail' note.pk %}">
+    {% csrf_token %}
+    <input type="text" name="title" value="{{ note.title }}" 
+           style="width:80%; padding:10px; margin-right:20px; margin-bottom:10px; border-radius:5px;  font-weight:bold; font-size:16px;">
+    <textarea name="content" rows="10" 
+              style="width:90%; padding:10px; margin-bottom:10px; border-radius:5px; ">{{ note.content }}</textarea>
+
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <button type="submit" >
+        Save Changes
+      </button>
+
+      <!-- Delete button triggers JS -->
+      <button type="button" onclick="confirmDelete()" 
+              style="background:red; border:none; color:white;">
+        Delete
+      </button>
+
+      <a href="{% url 'home' %}" 
+         style="text-decoration:none; padding:10px 20px; border:1px solid #ccc; border-radius:5px; color:black;">
+        Back
+      </a>
+    </div>
+  </form>
+
+  <!-- Hidden delete form -->
+  <form id="deleteForm" method="post" action="{% url 'delete_note' note.pk %}" style="display:none;">
+    {% csrf_token %}
+  </form>
+</div>
+
+<script>
+function confirmDelete() {
+  if (confirm("Are you sure you want to delete this note?")) {
+    document.getElementById('deleteForm').submit();
+  }
+}
+</script>
+
+{% endblock %}
