@@ -1,4 +1,4 @@
 from django.contrib import admin
-from .models import Noteee
+from .models import Note
 # Register your models here.
-admin.site.register(Noteee)
+admin.site.register(Note)
